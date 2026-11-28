@@ -1,0 +1,74 @@
+
+.page {
+  min-height: 100vh;
+  padding: 50px;
+  background: #fff0f7;
+  color: #493746;
+  font-family: Arial, sans-serif;
+}
+
+.header {
+  margin-bottom: 30px;
+}
+
+.stats {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 20px;
+}
+
+.statCard {
+  background: white;
+  padding: 25px;
+  border-radius: 20px;
+  border: 2px solid #e8a9c4;
+}
+
+.contentGrid {
+  display: grid;
+  grid-template-columns: 1fr 1.5fr;
+  gap: 25px;
+  margin-top: 30px;
+}
+
+.formCard,
+.examsCard {
+  background: white;
+  padding: 25px;
+  border-radius: 20px;
+  border: 2px solid #e8a9c4;
+}
+
+.form {
+  display: grid;
+  gap: 15px;
+}
+
+.form input {
+  padding: 12px;
+  border: 1px solid #e8a9c4;
+  border-radius: 10px;
+}
+
+.addButton {
+  background: #d78dbb;
+  color: white;
+  padding: 14px;
+  border: none;
+  border-radius: 12px;
+  cursor: pointer;
+}
+
+.emptyState {
+  padding: 30px;
+  text-align: center;
+  background: #fff0f7;
+  border-radius: 15px;
+}
+
+@media (max-width: 700px) {
+  .stats,
+  .contentGrid {
+    grid-template-columns: 1fr;
+  }
+}
