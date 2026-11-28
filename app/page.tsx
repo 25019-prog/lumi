@@ -1,4 +1,3 @@
-
 "use client";
 
 import { useEffect, useState, type FormEvent } from "react";
@@ -31,7 +30,6 @@ export default function Home() {
 
   function handleAddTask(e: FormEvent<HTMLFormElement>) {
     e.preventDefault();
-
     if (!newTask.trim()) return;
 
     const updated = [
@@ -41,9 +39,7 @@ export default function Home() {
         title: newTask.trim(),
         time: "Not scheduled",
         completed: false,
-        subjectId: selectedSubject
-          ? Number(selectedSubject)
-          : null,
+        subjectId: selectedSubject ? Number(selectedSubject) : null,
       },
     ];
 
@@ -55,9 +51,7 @@ export default function Home() {
 
   function toggleTask(id: number) {
     const updated = tasks.map((task) =>
-      task.id === id
-        ? { ...task, completed: !task.completed }
-        : task
+      task.id === id ? { ...task, completed: !task.completed } : task
     );
 
     setTasks(updated);
@@ -70,10 +64,7 @@ export default function Home() {
     saveTasks(updated);
   }
 
-  const completedTasks = tasks.filter(
-    (task) => task.completed
-  ).length;
-
+  const completedTasks = tasks.filter((task) => task.completed).length;
   const progress = tasks.length
     ? Math.round((completedTasks / tasks.length) * 100)
     : 0;
@@ -83,134 +74,147 @@ export default function Home() {
     { label: "My Subjects", href: "/subjects", icon: "📚" },
     { label: "My Progress", href: "/progress", icon: "📊" },
     { label: "Study Schedule", href: "/schedule", icon: "📅" },
+    { label: "Pomodoro Timer", href: "/pomodoro", icon: "◷" },
+    { label: "Study Hours", href: "/study-hours", icon: "✧" },
+    { label: "My Exams", href: "/exams", icon: "♡" },
   ];
 
   return (
-    <main className="flex min-h-screen flex-col bg-cream md:flex-row">
+    <main className="lumi-dashboard">
 
-      {/* Sidebar */}
-      <aside className="w-full bg-lavender p-6 md:min-h-screen md:w-64">
-        <h1 className="mb-2 text-3xl font-bold text-dusty-rose">
-          lumi ✦
-        </h1>
+      {/* SIDEBAR */}
+      <aside className="lumi-sidebar">
+        <div>
+          <h1 className="lumi-logo">✿ Lumi</h1>
+          <p className="lumi-sidebar-subtitle">YOUR STUDY SPACE</p>
+        </div>
 
-        <p className="mb-10 text-sm text-gray-600">
-          Your study companion
-        </p>
-
-        <nav className="space-y-3">
+        <nav className="lumi-nav">
           {navigation.map((item) => (
             <Link
               key={item.href}
               href={item.href}
-              className="flex items-center gap-3 rounded-xl p-3 font-medium text-gray-700 transition hover:bg-white"
+              className={`lumi-nav-link ${
+                item.href === "/" ? "active" : ""
+              }`}
             >
-              <span>{item.icon}</span>
+              <span className="lumi-nav-icon">{item.icon}</span>
               {item.label}
             </Link>
           ))}
         </nav>
 
-        <div className="mt-12 rounded-2xl bg-white/70 p-4">
-          <p className="font-bold text-dusty-rose">
-            Keep growing 🌸
-          </p>
-          <p className="mt-2 text-sm text-gray-600">
-            Small steps every day lead to big achievements.
+        <div className="lumi-sidebar-note">
+          <span>🌷</span>
+          <p className="lumi-note-title">Little steps...</p>
+          <p>
+            Small steps every day lead to beautiful achievements.
           </p>
         </div>
       </aside>
 
-      {/* Main Content */}
-      <section className="min-w-0 flex-1 p-5 sm:p-8 lg:p-10">
+      {/* MAIN CONTENT */}
+      <section className="lumi-content">
 
-        <header className="mb-10">
-          <p className="text-sm font-semibold text-dusty-rose">
-            WELCOME BACK
-          </p>
+        <header className="lumi-topbar">
+          <div>
+            <p className="lumi-eyebrow">YOUR PERSONAL STUDY PLANNER</p>
+            <h2>Hello, lovely! ♡</h2>
+            <p className="lumi-muted">
+              Let's make today a productive one.
+            </p>
+          </div>
 
-          <h2 className="mt-2 text-3xl font-bold text-gray-700 sm:text-4xl">
-            Your Learning Dashboard ✨
-          </h2>
-
-          <p className="mt-3 text-gray-500">
-            Stay organized, stay focused, and make progress.
-          </p>
+          <div className="lumi-avatar">L</div>
         </header>
 
-        {/* Overview Cards */}
-        <section className="mb-8 grid grid-cols-1 gap-5 sm:grid-cols-3">
-          <div className="rounded-2xl bg-blush-pink p-6 shadow-sm">
-            <p className="text-gray-600">My Subjects</p>
-            <p className="mt-3 text-3xl font-bold text-dusty-rose">
-              {subjects.length}
-            </p>
+        {/* WELCOME */}
+        <section className="lumi-welcome-card">
+          <div>
+            <p>YOUR STUDY JOURNEY ✨</p>
+            <h2>Make time for your dreams.</h2>
+            <span>One little step at a time. You've got this!</span>
+          </div>
+          <div className="lumi-welcome-flower">🌸</div>
+        </section>
+
+        {/* OVERVIEW */}
+        <section className="lumi-section">
+          <div className="lumi-section-heading">
+            <h3>My Overview</h3>
+            <span>♡</span>
           </div>
 
-          <div className="rounded-2xl bg-lavender p-6 shadow-sm">
-            <p className="text-gray-600">Study Tasks</p>
-            <p className="mt-3 text-3xl font-bold text-dusty-rose">
-              {tasks.length}
-            </p>
-          </div>
+          <div className="lumi-stats-grid">
+            <div className="lumi-stat-card pink">
+              <span className="lumi-stat-icon">📚</span>
+              <p>My Subjects</p>
+              <h2>{subjects.length}</h2>
+            </div>
 
-          <div className="rounded-2xl bg-white p-6 shadow-sm">
-            <p className="text-gray-600">Completed Tasks</p>
-            <p className="mt-3 text-3xl font-bold text-dusty-rose">
-              {completedTasks}
-            </p>
+            <div className="lumi-stat-card lavender">
+              <span className="lumi-stat-icon">✎</span>
+              <p>Study Tasks</p>
+              <h2>{tasks.length}</h2>
+            </div>
+
+            <div className="lumi-stat-card white">
+              <span className="lumi-stat-icon">♡</span>
+              <p>Completed Tasks</p>
+              <h2>{completedTasks}</h2>
+            </div>
           </div>
         </section>
 
-        {/* Progress */}
-        <section className="mb-8 rounded-2xl bg-white p-6 shadow-sm">
-          <div className="flex items-center justify-between gap-3">
+        {/* PROGRESS */}
+        <section className="lumi-panel">
+          <div className="lumi-panel-heading">
             <div>
-              <h3 className="text-xl font-bold text-gray-700">
-                Daily Progress
-              </h3>
-              <p className="mt-1 text-sm text-gray-500">
-                Your task completion
+              <p className="lumi-eyebrow">KEEP GOING</p>
+              <h3>Daily Progress</h3>
+              <p className="lumi-muted">
+                Every completed task is a little victory.
               </p>
             </div>
 
-            <span className="text-2xl font-bold text-dusty-rose">
-              {progress}%
-            </span>
+            <span className="lumi-progress-number">{progress}%</span>
           </div>
 
-          <div className="mt-5 h-4 w-full rounded-full bg-blush-pink">
+          <div className="lumi-progress-track">
             <div
-              className="h-4 rounded-full bg-dusty-rose transition-all"
+              className="lumi-progress-fill"
               style={{ width: `${progress}%` }}
             />
           </div>
         </section>
 
-        {/* Tasks */}
-        <section className="rounded-2xl bg-white p-6 shadow-sm">
-          <h3 className="mb-6 text-xl font-bold text-gray-700">
-            Today's Tasks
-          </h3>
+        {/* TASKS */}
+        <section className="lumi-panel">
+          <div className="lumi-panel-heading">
+            <div>
+              <p className="lumi-eyebrow">YOUR TO-DO LIST</p>
+              <h3>Today's Tasks</h3>
+              <p className="lumi-muted">
+                A little progress goes a long way.
+              </p>
+            </div>
+            <span className="lumi-task-decoration">✿</span>
+          </div>
 
-          <form
-            onSubmit={handleAddTask}
-            className="mb-6 flex flex-col gap-3"
-          >
+          <form onSubmit={handleAddTask} className="lumi-task-form">
             <input
               value={newTask}
               onChange={(e) => setNewTask(e.target.value)}
               placeholder="What do you need to study?"
-              className="w-full rounded-xl border border-blush-pink p-3 outline-none focus:border-dusty-rose"
+              className="lumi-input"
             />
 
             <select
               value={selectedSubject}
               onChange={(e) => setSelectedSubject(e.target.value)}
-              className="w-full rounded-xl border border-blush-pink bg-white p-3 outline-none"
+              className="lumi-input"
             >
               <option value="">Choose a subject (optional)</option>
-
               {subjects.map((subject) => (
                 <option key={subject.id} value={subject.id}>
                   {subject.name}
@@ -218,38 +222,32 @@ export default function Home() {
               ))}
             </select>
 
-            <button
-              type="submit"
-              className="rounded-xl bg-dusty-rose p-3 font-bold text-white hover:opacity-90"
-            >
+            <button type="submit" className="lumi-primary-button">
               + Add Task
             </button>
           </form>
 
-          <div className="space-y-3">
+          <div className="lumi-task-list">
             {tasks.map((task) => (
-              <article
-                key={task.id}
-                className="flex items-center justify-between gap-3 rounded-xl bg-cream p-4"
-              >
-                <div className="flex min-w-0 items-center gap-3">
+              <article key={task.id} className="lumi-task-item">
+                <div className="lumi-task-main">
                   <input
                     type="checkbox"
                     checked={task.completed}
                     onChange={() => toggleTask(task.id)}
-                    className="h-5 w-5 accent-dusty-rose"
+                    className="lumi-checkbox"
                   />
 
-                  <div className="min-w-0">
-                    <p className={`break-words font-medium ${
-                      task.completed
-                        ? "text-gray-400 line-through"
-                        : "text-gray-700"
-                    }`}>
+                  <div className="lumi-task-copy">
+                    <p
+                      className={`lumi-task-title ${
+                        task.completed ? "completed" : ""
+                      }`}
+                    >
                       {task.title}
                     </p>
 
-                    <p className="mt-1 text-xs text-gray-500">
+                    <p className="lumi-task-subject">
                       {subjects.find(
                         (subject) => subject.id === task.subjectId
                       )?.name ?? "No subject assigned"}
@@ -258,8 +256,9 @@ export default function Home() {
                 </div>
 
                 <button
+                  type="button"
                   onClick={() => deleteTask(task.id)}
-                  className="shrink-0 text-sm font-semibold text-dusty-rose hover:underline"
+                  className="lumi-delete-button"
                 >
                   Delete
                 </button>
@@ -267,13 +266,18 @@ export default function Home() {
             ))}
 
             {tasks.length === 0 && (
-              <p className="rounded-xl bg-cream p-5 text-center text-gray-500">
-                No tasks yet. Add your first study task!
-              </p>
+              <div className="lumi-empty-state">
+                <span>🌷</span>
+                <p>No tasks yet.</p>
+                <small>Add your first study task and start growing!</small>
+              </div>
             )}
           </div>
         </section>
 
+        <footer className="lumi-footer">
+          Made with ♡ for your little study journey
+        </footer>
       </section>
     </main>
   );
