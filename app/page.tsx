@@ -69,15 +69,18 @@ export default function Home() {
     ? Math.round((completedTasks / tasks.length) * 100)
     : 0;
 
-  const navigation = [
-    { label: "Dashboard", href: "/", icon: "⌂" },
-    { label: "My Subjects", href: "/subjects", icon: "📚" },
-    { label: "My Progress", href: "/progress", icon: "📊" },
-    { label: "Study Schedule", href: "/schedule", icon: "📅" },
-    { label: "Pomodoro Timer", href: "/pomodoro", icon: "◷" },
-    { label: "Study Hours", href: "/study-hours", icon: "✧" },
-    { label: "My Exams", href: "/exams", icon: "♡" },
-  ];
+  
+const navigation = [
+  { label: "Dashboard", href: "/", icon: "⌂" },
+  { label: "My Subjects", href: "/subjects", icon: "📚" },
+  { label: "My Progress", href: "/progress", icon: "📊" },
+  { label: "Study Schedule", href: "/schedule", icon: "📅" },
+  { label: "Pomodoro Timer", href: "/pomodoro", icon: "◷" },
+  { label: "Study Hours", href: "/study-hours", icon: "✧" },
+  { label: "My Exams", href: "/exams", icon: "♡" },
+  { label: "My Notes", href: "/notes", icon: "📝" },
+];
+
 
   return (
     <main className="lumi-dashboard">
